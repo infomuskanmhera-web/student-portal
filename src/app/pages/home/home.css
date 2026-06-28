@@ -1,0 +1,12 @@
+.hero-section {
+  background: linear-gradient(180deg, #eef5ff 0%, #f5f7fb 100%);
+}
+
+.feature-box {
+  background: #f5f8ff;
+  border: 1px solid #dce8ff;
+  border-radius: 8px;
+  color: #143b7d;
+  font-weight: 600;
+  padding: 14px;
+}

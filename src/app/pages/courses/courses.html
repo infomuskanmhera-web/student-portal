@@ -1,0 +1,23 @@
+<section class="page-section">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h1 class="section-title mb-1">Courses</h1>
+        <p class="mb-0">Browse available courses and open detail page using route parameters.</p>
+      </div>
+      <span class="badge badge-soft align-self-start align-self-md-center">{{ courses.length }} Courses</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" *ngFor="let course of courses">
+        <div class="simple-card course-card p-4 h-100">
+          <span class="badge text-bg-primary mb-3">{{ course.level }}</span>
+          <h2 class="h5">{{ course.title }}</h2>
+          <p class="mb-1"><strong>Duration:</strong> {{ course.duration }}</p>
+          <p><strong>Trainer:</strong> {{ course.trainer }}</p>
+          <a class="btn btn-outline-primary btn-sm" [routerLink]="['/courses', course.id]">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

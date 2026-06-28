@@ -1,0 +1,24 @@
+<section class="page-section">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <h1 class="section-title">About The Portal</h1>
+        <p class="lead">
+          This Student Learning Portal is created in Angular for learning components, routing, forms, API and responsive design.
+        </p>
+        <p>
+          Our Student Portal is a secure and user-friendly platform designed to simplify academic management for students. It provides easy access to course details, attendance, assignments, exam schedules, results, notices, and personal profiles—all in one place. With an intuitive interface and seamless navigation, the portal helps students stay organized, informed, and connected throughout their academic journey.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="simple-card p-4">
+          <h2 class="h4">Our Trainers</h2>
+          <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item px-0" *ngFor="let trainer of trainers">{{ trainer }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

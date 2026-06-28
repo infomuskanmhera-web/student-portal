@@ -1,0 +1,9 @@
+.dashboard-nav .nav-link {
+  color: #143b7d;
+  margin-bottom: 6px;
+}
+
+.dashboard-nav .nav-link.active {
+  background: #0d6efd;
+  color: #ffffff;
+}

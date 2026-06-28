@@ -1,0 +1,48 @@
+<section class="page-section">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-5">
+        <h1 class="section-title">Contact Us</h1>
+        <p class="lead">Send a message to the portal team. This form uses reactive forms and validation.</p>
+        <div class="simple-card p-4">
+          <p class="mb-2"><strong>Email:</strong> infomuskanmhera@gmail.com</p>
+          <p class="mb-0"><strong>Phone:</strong> +91 9891178561</p>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="simple-card p-4">
+          <div class="alert alert-success" *ngIf="submitted">Message submitted successfully.</div>
+
+          <form [formGroup]="contactForm" (ngSubmit)="submitContact()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input id="name" type="text" class="form-control" formControlName="name" />
+              <div class="form-error" *ngIf="contactForm.controls.name.touched && contactForm.controls.name.invalid">
+                Name is required and must be 3 characters.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input id="email" type="email" class="form-control" formControlName="email" />
+              <div class="form-error" *ngIf="contactForm.controls.email.touched && contactForm.controls.email.invalid">
+                Enter a valid email address.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" rows="5" class="form-control" formControlName="message"></textarea>
+              <div class="form-error" *ngIf="contactForm.controls.message.touched && contactForm.controls.message.invalid">
+                Message must be at least 10 characters.
+              </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

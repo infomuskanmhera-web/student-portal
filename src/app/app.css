@@ -1,0 +1,10 @@
+.route-wrapper {
+  min-height: calc(100vh - 150px);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.navbar .nav-link.active {
+  color: #ffffff;
+  font-weight: 700;
+}

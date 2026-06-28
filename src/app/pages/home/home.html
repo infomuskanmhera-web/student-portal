@@ -1,0 +1,54 @@
+<section class="page-section hero-section">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="badge badge-soft mb-3">Angular Project</span>
+        <h1 class="display-5 fw-bold">{{ portalName }}</h1>
+        <p class="lead mt-3">
+          A responsive portal where students can explore courses, read blogs, login and manage their profile.
+        </p>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+          <a routerLink="/courses" class="btn btn-primary">View Courses</a>
+          <a routerLink="/blogs" class="btn btn-outline-primary">Read Blogs</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="simple-card p-4">
+          <h2 class="h4 section-title">Portal Features</h2>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6" *ngFor="let feature of features">
+              <div class="feature-box">{{ feature }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section pt-0">
+  <div class="container">
+    <h2 class="h3 section-title text-center mb-4">What Students Can Do</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="simple-card p-4 h-100">
+          <h3 class="h5">Learn Skills</h3>
+          <p class="mb-0">Choose Angular, JavaScript, UI design and backend basics from course cards.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="simple-card p-4 h-100">
+          <h3 class="h5">Read Blogs</h3>
+          <p class="mb-0">Blogs are fetched from JSONPlaceholder API using service and HttpClient.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="simple-card p-4 h-100">
+          <h3 class="h5">Manage Profile</h3>
+          <p class="mb-0">Dashboard has nested pages for profile, my courses and settings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<h2 class="h4 section-title">My Courses</h2>
+<div class="mt-3" *ngFor="let course of enrolledCourses">
+  <div class="d-flex justify-content-between">
+    <strong>{{ course.name }}</strong>
+    <span>{{ course.progress }}%</span>
+  </div>
+  <div class="progress mb-3" role="progressbar" [attr.aria-valuenow]="course.progress" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" [style.width.%]="course.progress"></div>
+  </div>
+</div>
