@@ -13,6 +13,7 @@ import { BlogService } from '../../services/blog';
 })
 export class Blogs implements OnInit {
   private fb = inject(FormBuilder);
+  private storageKey = 'studentBlogs';
 
   blogs: Blog[] = [];
   loading = true;
@@ -31,9 +32,18 @@ export class Blogs implements OnInit {
   }
 
   loadBlogs(): void {
+    const savedBlogs = localStorage.getItem(this.storageKey);
+
+    if (savedBlogs) {
+      this.blogs = JSON.parse(savedBlogs);
+      this.loading = false;
+      return;
+    }
+
     this.blogService.getBlogs().subscribe({
       next: (data) => {
         this.blogs = data.slice(0, 8);
+        this.saveBlogs();
         this.loading = false;
       },
       error: () => {
@@ -56,13 +66,17 @@ export class Blogs implements OnInit {
     };
 
     if (this.editMode) {
-      this.blogService.updateBlog(blogData).subscribe(() => {
-        this.blogs = this.blogs.map((blog) => (blog.id === this.editBlogId ? blogData : blog));
-        this.resetForm();
+      this.updateBlogInList(blogData);
+
+      this.blogService.updateBlog(blogData).subscribe({
+        error: () => {
+          this.updateBlogInList(blogData);
+        },
       });
     } else {
       this.blogService.addBlog(blogData).subscribe((newBlog) => {
         this.blogs.unshift({ ...newBlog, id: Date.now() });
+        this.saveBlogs();
         this.resetForm();
       });
     }
@@ -84,6 +98,7 @@ export class Blogs implements OnInit {
 
     this.blogService.deleteBlog(id).subscribe(() => {
       this.blogs = this.blogs.filter((blog) => blog.id !== id);
+      this.saveBlogs();
     });
   }
 
@@ -91,5 +106,15 @@ export class Blogs implements OnInit {
     this.editMode = false;
     this.editBlogId = undefined;
     this.blogForm.reset();
+  }
+
+  saveBlogs(): void {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.blogs));
+  }
+
+  updateBlogInList(blogData: Blog): void {
+    this.blogs = this.blogs.map((blog) => (blog.id === blogData.id ? blogData : blog));
+    this.saveBlogs();
+    this.resetForm();
   }
 }

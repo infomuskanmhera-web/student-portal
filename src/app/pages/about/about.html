@@ -1,22 +1,62 @@
 <section class="page-section">
   <div class="container">
-    <div class="row g-4 align-items-center">
+    <div class="row g-5 align-items-center">
       <div class="col-lg-6">
+        <span class="about-kicker">About Student Portal</span>
         <h1 class="section-title">About The Portal</h1>
         <p class="lead">
-          This Student Learning Portal is created in Angular for learning components, routing, forms, API and responsive design.
+          Student Learning Portal brings course discovery, student details, blogs and contact support into one place.
         </p>
         <p>
-          Our Student Portal is a secure and user-friendly platform designed to simplify academic management for students. It provides easy access to course details, attendance, assignments, exam schedules, results, notices, and personal profiles—all in one place. With an intuitive interface and seamless navigation, the portal helps students stay organized, informed, and connected throughout their academic journey.
+          Our portal helps students browse courses, read blogs, submit forms and manage dashboard sections in one place.
+          The pages are organized around daily student needs, from checking course details to updating preferences.
         </p>
+        <div class="about-values">
+          <span *ngFor="let value of values">{{ value }}</span>
+        </div>
       </div>
 
       <div class="col-lg-6">
-        <div class="simple-card p-4">
-          <h2 class="h4">Our Trainers</h2>
-          <ul class="list-group list-group-flush mt-3">
-            <li class="list-group-item px-0" *ngFor="let trainer of trainers">{{ trainer }}</li>
-          </ul>
+        <div class="about-image-box">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+            alt="Students learning in a classroom"
+          />
+          <div class="about-image-note">
+            <strong>Student Support</strong>
+            <span>Courses, blogs and dashboard tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4" *ngFor="let feature of features">
+        <div class="simple-card about-feature-card p-4 h-100">
+          <div class="feature-icon">{{ feature.title.charAt(0) }}</div>
+          <h2 class="h5">{{ feature.title }}</h2>
+          <p class="mb-0">{{ feature.text }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="simple-card trainer-panel p-4 p-md-5 mt-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="section-title h3 mb-1">Our Trainers</h2>
+          <p class="mb-0">Trainer details are loaded from the users API.</p>
+        </div>
+        <span class="badge badge-soft align-self-start align-self-md-center">{{ trainers.length }} Trainers</span>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4" *ngFor="let trainer of trainers">
+          <div class="trainer-card">
+            <strong>{{ trainer.name }}</strong>
+            <span>{{ trainer.role }}</span>
+            <small>{{ trainer.experience }}</small>
+            <small>{{ trainer.email }}</small>
+          </div>
         </div>
       </div>
     </div>

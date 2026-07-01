@@ -9,13 +9,34 @@
     </div>
 
     <div class="row g-4">
-      <div class="col-md-6 col-lg-3" *ngFor="let course of courses">
+      <div class="col-md-6 col-lg-4" *ngFor="let course of courses">
         <div class="simple-card course-card p-4 h-100">
-          <span class="badge text-bg-primary mb-3">{{ course.level }}</span>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+            <span class="badge text-bg-primary">{{ course.level }}</span>
+            <span class="badge text-bg-light border">{{ course.status }}</span>
+          </div>
+
           <h2 class="h5">{{ course.title }}</h2>
-          <p class="mb-1"><strong>Duration:</strong> {{ course.duration }}</p>
-          <p><strong>Trainer:</strong> {{ course.trainer }}</p>
-          <a class="btn btn-outline-primary btn-sm" [routerLink]="['/courses', course.id]">View Details</a>
+          <p class="course-desc">{{ course.description }}</p>
+
+          <div class="course-info-grid">
+            <span><strong>{{ course.duration }}</strong> Duration</span>
+            <span><strong>{{ course.lessons }}</strong> Lessons</span>
+            <span><strong>{{ course.students }}+</strong> Students</span>
+            <span><strong>{{ course.rating }}</strong> Rating</span>
+          </div>
+
+          <div class="skill-list">
+            <span *ngFor="let skill of course.skills">{{ skill }}</span>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center gap-3 mt-4">
+            <div>
+              <small class="text-muted d-block">Trainer</small>
+              <strong>{{ course.trainer }}</strong>
+            </div>
+            <a class="btn btn-outline-primary btn-sm" [routerLink]="['/courses', course.id]">View Details</a>
+          </div>
         </div>
       </div>
     </div>

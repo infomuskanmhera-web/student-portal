@@ -7,6 +7,10 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+nav.navbar.navbar-expand-lg {
+    background: #004E92;
+}
+
 .page-section {
   padding: 56px 0;
 }
@@ -32,4 +36,15 @@ body {
 .badge-soft {
   background: #e8f0ff;
   color: #174ea6;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 620ms ease, transform 620ms ease;
+}
+
+.scroll-reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }

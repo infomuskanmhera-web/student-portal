@@ -10,6 +10,10 @@
             Login successful. You can open your dashboard.
           </div>
 
+          <div class="alert alert-danger" *ngIf="loginError">
+            {{ loginError }}
+          </div>
+
           <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
             <div class="mb-3">
               <label for="loginEmail" class="form-label">Email</label>

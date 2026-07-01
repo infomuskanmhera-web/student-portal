@@ -1,0 +1,112 @@
+.about-kicker {
+  color: #dc2626;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.about-values span {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 999px;
+  color: #3730a3;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+.about-image-box {
+  border-radius: 8px;
+  min-height: 360px;
+  overflow: hidden;
+  position: relative;
+}
+
+.about-image-box img {
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.about-image-note {
+  background: #ffffff;
+  border-radius: 8px;
+  bottom: 18px;
+  box-shadow: 0 14px 28px rgba(31, 41, 55, 0.18);
+  left: 18px;
+  padding: 14px 16px;
+  position: absolute;
+}
+
+.about-image-note strong,
+.about-image-note span {
+  display: block;
+}
+
+.about-image-note span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.about-feature-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-feature-card:hover {
+  box-shadow: 0 14px 28px rgba(31, 41, 55, 0.12);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  align-items: center;
+  background: #dc2626;
+  border-radius: 8px;
+  color: #ffffff;
+  display: flex;
+  font-size: 20px;
+  font-weight: 700;
+  height: 44px;
+  justify-content: center;
+  margin-bottom: 18px;
+  width: 44px;
+}
+
+.trainer-panel {
+  background: #f8fafc;
+}
+
+.trainer-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  height: 100%;
+  padding: 18px;
+}
+
+.trainer-card strong,
+.trainer-card span,
+.trainer-card small {
+  display: block;
+}
+
+.trainer-card span {
+  color: #dc2626;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.trainer-card small {
+  color: #6b7280;
+  margin-top: 10px;
+}

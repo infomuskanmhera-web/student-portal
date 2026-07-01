@@ -8,8 +8,8 @@ import { Component } from '@angular/core';
 })
 export class Profile {
   student = {
-    name: 'Muskan Sharma',
-    email: 'muskan@example.com',
+    name: 'Muskan',
+    email: 'infomuskanmhera@gmail.com',
     course: 'Angular Basics',
     city: 'Delhi',
   };

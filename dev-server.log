@@ -6,12 +6,12 @@
 [32m√[39m Building...
 [1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
 [32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m277.49 kB[39m[2m | [22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m111.17 kB[39m[2m | [22m
 [32mscripts.js[39m         [2m | [22m[2mscripts[22m      [2m | [22m[36m107.73 kB[39m[2m | [22m
-[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m [36m91.85 kB[39m[2m | [22m
 
-[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m477.07 kB[22m
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m496.39 kB[22m
 
-Application bundle generation complete. [2.601 seconds] - 2026-06-25T16:12:00.951Z
+Application bundle generation complete. [5.676 seconds] - 2026-06-28T08:36:19.154Z
 
 Watch mode enabled. Watching for file changes...
 NOTE: Raw file sizes do not reflect development server per-request transformations.
